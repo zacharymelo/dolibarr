@@ -2182,6 +2182,7 @@ class EmailCollector extends CommonObject
 					}
 				} else {
 					$getMsg = $this->getmsg($connection, $imapemail); // This set global var $charset, $htmlmsg, $plainmsg, $attachments
+					imap_gc($connection, IMAP_GC_TEXTS); // Free the cache of bodies, or the content of all emails stays in memory until the end of collect
 					if ($getMsg < 0) {
 						$this->errors = array_merge($this->errors, [$this->error]);
 						return $getMsg;
